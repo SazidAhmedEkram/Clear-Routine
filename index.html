@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <meta
+      name="description"
+      content="A calm, simple daily acne treatment tracker."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Clear Routine — Treatment tracker</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Clear Routine home">
+          <span class="brand-mark">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>clear<span class="brand-light">routine</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#today">
+            <span class="nav-icon">◷</span>Today
+          </a>
+          <a class="nav-item" href="#treatment-plan">
+            <span class="nav-icon">▤</span>My treatment
+          </a>
+          <a class="nav-item" href="#history">
+            <span class="nav-icon">▦</span>History
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="lock-icon">▣</span>
+            <div>
+              <strong>Your data stays yours</strong>
+              <p>Saved on this device only.</p>
+            </div>
+          </div>
+          <button class="profile-button" id="profile-open" type="button">
+            <span class="avatar" id="profile-avatar">S</span>
+            <span>
+              <strong id="profile-name">My routine</strong>
+              <small>Personal tracker</small>
+            </span>
+            <span class="more">⌄</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            clear<span class="brand-light">routine</span>
+          </div>
+          <div class="topbar-right">
+            <button
+              class="active-profile"
+              id="profile-open-mobile"
+              type="button"
+            >
+              <span class="avatar" id="mobile-profile-avatar">S</span>
+              <span id="mobile-profile-name">My routine</span>
+              <span>⌄</span>
+            </button>
+            <span class="today-label" id="top-date"></span>
+            <button
+              class="icon-button"
+              id="settings-open-mobile"
+              type="button"
+              aria-label="Settings"
+            >
+              ⚙
+            </button>
+          </div>
+        </header>
+
+        <section class="greeting" id="today">
+          <div>
+            <p class="eyebrow" id="greeting-date"></p>
+            <h1>
+              A little care,<br class="mobile-break" />
+              every day<span class="period">.</span>
+            </h1>
+            <p class="subheading">
+              Small steps add up. Let’s take today one at a time.
+            </p>
+          </div>
+          <div class="streak-card">
+            <div class="streak-icon">✳</div>
+            <div>
+              <span class="streak-number" id="streak-count">0</span>
+              <span class="streak-caption">day streak</span>
+            </div>
+            <span class="streak-spark">↗</span>
+          </div>
+        </section>
+
+        <section class="daily-overview">
+          <div class="section-title-row">
+            <div>
+              <h2>Today’s routine</h2>
+              <p id="routine-date"></p>
+            </div>
+            <div class="date-controls">
+              <button
+                class="icon-button"
+                id="prev-day"
+                type="button"
+                aria-label="Previous day"
+              >
+                ‹
+              </button>
+              <button
+                class="date-picker"
+                id="date-picker-button"
+                type="button"
+              >
+                <span id="selected-date-label"></span>
+                <span>▾</span>
+              </button>
+              <input
+                type="date"
+                id="date-picker"
+                aria-label="Choose date"
+              />
+              <button
+                class="icon-button"
+                id="next-day"
+                type="button"
+                aria-label="Next day"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-top">
+              <div>
+                <span class="progress-label">DAILY PROGRESS</span>
+                <strong id="progress-count">0 of 0 complete</strong>
+              </div>
+              <span class="progress-percent" id="progress-percent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-bottom">
+              <span id="progress-message">A fresh start. You’ve got this.</span>
+              <span class="progress-dots">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="medication-list" id="medication-list"></div>
+          <div class="empty-day" id="empty-day" hidden>
+            <span>☼</span>
+            <strong>A rest day from your routine</strong>
+            <p>Nothing is scheduled today. Take the day gently.</p>
+          </div>
+        </section>
+
+        <section class="plan-section" id="treatment-plan">
+          <div class="section-title-row">
+            <div>
+              <h2>Your treatment plan</h2>
+              <p>A clear view of what you’re taking and when.</p>
+            </div>
+            <button class="text-button" id="edit-plan" type="button">
+              Edit plan <span>↗</span>
+            </button>
+          </div>
+          <div class="plan-grid" id="plan-grid"></div>
+        </section>
+
+        <section class="history-section" id="history">
+          <div class="section-title-row">
+            <div>
+              <h2>Your week</h2>
+              <p>A gentle look at your consistency.</p>
+            </div>
+            <button class="text-button" id="go-today" type="button">
+              View today <span>↗</span>
+            </button>
+          </div>
+          <div class="week-card" id="week-card"></div>
+        </section>
+
+        <footer>
+          Made for your routine
+          <span>·</span>
+          Your progress is saved on this device
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form method="dialog" id="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">MAKE IT YOURS</span>
+            <h2>Routine settings</h2>
+          </div>
+          <button
+            class="icon-button close-dialog"
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <label class="field-label" for="start-date">Treatment start date</label>
+        <input class="field-input" type="date" id="start-date" />
+        <p class="field-help">
+          Used to work out the medicine schedule and treatment phases.
+        </p>
+
+        <div class="reminder-heading">
+          <div>
+            <strong>Daily reminders</strong>
+            <p>Choose when you’d like a nudge.</p>
+          </div>
+          <button
+            type="button"
+            class="permission-button"
+            id="notification-button"
+          >
+            Enable notifications
+          </button>
+        </div>
+
+        <div id="reminder-fields"></div>
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" id="export-data">
+            Export my data
+          </button>
+          <button
+            type="button"
+            class="secondary-button danger-button"
+            id="reset-data"
+          >
+            Reset tracker
+          </button>
+          <button type="submit" class="primary-button" id="save-settings">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="profiles-dialog" class="settings-dialog">
+      <div class="profiles-content">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">YOUR PERSONAL TRACKS</span>
+            <h2>Who’s using this device?</h2>
+          </div>
+          <button
+            class="icon-button"
+            id="close-profiles"
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <p class="profile-explainer">
+          Each person gets separate checkoffs, start dates, and reminder times.
+          People opening this link on their own devices have their own saved
+          tracker too.
+        </p>
+        <div class="profile-list" id="profile-list"></div>
+
+        <form id="new-profile-form" class="new-profile-form">
+          <label class="field-label" for="new-profile-name">
+            Create a personal track
+          </label>
+          <div class="new-profile-row">
+            <input
+              class="field-input"
+              id="new-profile-name"
+              maxlength="32"
+              placeholder="Enter a name"
+              required
+            />
+            <button class="primary-button" type="submit">Create track</button>
+          </div>
+        </form>
+        <p class="profile-storage-note">
+          Tracks are saved in this browser on this device. They don’t sync
+          between devices.
+        </p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
